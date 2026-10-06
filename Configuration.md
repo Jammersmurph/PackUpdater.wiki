@@ -33,13 +33,56 @@ Resolution order, first hit wins:
 
 ### The URL must be raw
 
-`packupdater.url` must point at the **raw** file. A `github.com` blob or tree link returns an HTML
-page and the install fails with a 404.
+`packupdater.url` must point at the **raw** file, not a web page. A `github.com` blob or tree link
+returns HTML, and the install fails with a 404 that looks like a missing pack rather than a
+malformed URL.
 
 | Use | Not |
 | --- | --- |
 | `https://raw.githubusercontent.com/you/pack/main/pack.toml` | `https://github.com/you/pack/blob/main/pack.toml` |
 | `https://cdn.example.com/pack/pack.toml` | `https://github.com/you/pack` |
+| `https://github.com/you/pack/raw/main/pack.toml` | `https://github.com/you/pack/tree/main` |
+
+### Hosting the pack on GitHub
+
+If your PackWiz repository lives on GitHub, every URL has to go through `raw.githubusercontent.com`.
+The pattern is:
+
+```
+https://raw.githubusercontent.com/<owner>/<repo>/<branch>/<path>
+```
+
+A working example:
+
+```properties
+packupdater.url=https://raw.githubusercontent.com/Jammersmurph/CreateVC/main/pack.toml
+```
+
+Two details that catch people out:
+
+- **The host is `raw.githubusercontent.com`, not `github.com`.** Adding `/blob/` or `/tree/` — or
+  copying the browser URL from the file's "Raw" button without reading it carefully — produces a
+  page rather than a file.
+- **The branch name is part of the path.** `main` and `master` are both common; whichever the repo
+  actually uses must match, or the URL 404s. `gh repo view <owner>/<repo> --json defaultBranchRef
+  --jq .defaultBranchRef.name` prints it.
+
+This applies to more than `packupdater.url`. Every URL inside the pack itself has the same rule:
+the `[index] file` reference in `pack.toml` is resolved relative to the pack URL, so it works
+unchanged, but any absolute URL you write into `index.toml` or into a `.pw.toml` download block
+must also be a raw URL.
+
+### Serving from GitHub Pages instead
+
+`raw.githubusercontent.com` is rate limited and intended for source browsing, not for serving a
+pack to every player. For a public pack, publishing the same directory through
+[GitHub Pages](https://pages.github.com) and pointing at that avoids the limit entirely:
+
+```properties
+packupdater.url=https://<owner>.github.io/<repo>/pack.toml
+```
+
+Keep the raw URL as the fallback if you would rather not run a second publishing step.
 
 ### Testing a branch
 

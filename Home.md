@@ -25,6 +25,10 @@ config/packupdater.properties   <- from the release assets, set packupdater.url
 
 then `packwiz refresh`. No CI changes are required.
 
+> If your pack is hosted on GitHub, `packupdater.url` must use the `raw.githubusercontent.com` host
+> with the branch in the path — a `github.com` blob link returns HTML and the update fails with a
+> 404. See [Configuration](Configuration#hosting-the-pack-on-github).
+
 ## Credits
 
 PackUpdater is a fork of [BrassUpdater](https://github.com/Brassworks-smp/BrassUpdater) by
