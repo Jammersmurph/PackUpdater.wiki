@@ -16,9 +16,11 @@ mod that updates a [PackWiz](https://packwiz.infra.link) modpack before Minecraf
 Modpack authors need two files. See the
 [README](https://github.com/Jammersmurph/PackUpdater#for-modpack-authors) for that.
 
+Both are attached to the [release assets](https://github.com/Jammersmurph/PackUpdater/releases):
+
 ```
 mods/packupdater.pw.toml        <- from the release assets
-config/packupdater.properties   <- packupdater.url set to your pack.toml
+config/packupdater.properties   <- from the release assets, set packupdater.url
 ```
 
 then `packwiz refresh`. No CI changes are required.

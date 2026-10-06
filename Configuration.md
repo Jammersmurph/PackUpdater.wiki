@@ -1,8 +1,13 @@
 # Configuration
 
 Settings are read from `<gameDir>/config/packupdater.properties`, which PackUpdater creates with
-documented defaults on the first launch. Any key can be overridden with a JVM argument, which takes
-precedence over the file:
+documented defaults on the first launch. The same file is attached to every
+[release](https://github.com/Jammersmurph/PackUpdater/releases) as `packupdater.properties`, so a
+pack author can download it rather than writing it by hand. The two are byte-identical by
+construction: the mod reads the file it is shipped with rather than keeping a second copy, and a
+test asserts that.
+
+Any key can be overridden with a JVM argument, which takes precedence over the file:
 
 ```
 -Dpackupdater.url=https://raw.githubusercontent.com/you/pack/main/pack.toml
