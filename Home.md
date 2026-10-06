@@ -1,1 +1,30 @@
-Welcome to the PackUpdater wiki!
+# PackUpdater Wiki
+
+Extended documentation for [PackUpdater](https://github.com/Jammersmurph/PackUpdater), a NeoForge
+mod that updates a [PackWiz](https://packwiz.infra.link) modpack before Minecraft starts.
+
+## Pages
+
+- **[Configuration](Configuration)** — every configuration key, grouped by what you are trying to do
+- **[Restricted platforms](Restricted-platforms)** — Android launchers, headless servers, and the
+  install paths that exist for them
+- **[How it works](How-it-works)** — architecture, the three install engines, and design notes
+- **[Building](Building)** — development setup, project layout, and CI
+
+## Quick start
+
+Modpack authors need two files. See the
+[README](https://github.com/Jammersmurph/PackUpdater#for-modpack-authors) for that.
+
+```
+mods/packupdater.pw.toml        <- from the release assets
+config/packupdater.properties   <- packupdater.url set to your pack.toml
+```
+
+then `packwiz refresh`. No CI changes are required.
+
+## Credits
+
+PackUpdater is a fork of [BrassUpdater](https://github.com/Brassworks-smp/BrassUpdater) by
+[swzo](https://github.com/salem-5). See the
+[README credits section](https://github.com/Jammersmurph/PackUpdater#credits).
