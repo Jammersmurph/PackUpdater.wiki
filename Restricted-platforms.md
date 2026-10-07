@@ -72,6 +72,48 @@ rather than trying to infer it. Two obvious guesses are both wrong on these plat
 
 Only building a window exercises the thing that actually fails.
 
+### Optional mods are skipped, not installed
+
+There is no window on a restricted platform in which a player could decline an optional mod, and
+an optional mod is frequently desktop-only: VR mods, shaders, minimap mods. Installing all of them
+by default is how a phone ends up with a VR modpack.
+
+So the windowless paths apply a stricter rule than "honour `default = false`":
+
+| Situation | Optional mods |
+| --- | --- |
+| Restricted platform (Android launcher, anything the game JVM is sandboxed on) | **None installed** unless the mod opted in |
+| Headless server or CI, where the machine is not restricted | The pack's declared `default` is honoured |
+
+A mod opts in with a marker in its own metadata:
+
+```toml
+[option]
+optional = true
+packupdater-allow-restricted = true
+```
+
+PackWiz ignores unknown keys in a mod file — verified against both `packwiz refresh` and the real
+installer — so the marker travels with the mod and survives a refresh, and there is no second list
+to keep in step with the pack.
+
+On desktop none of this applies: the window appears and the player chooses.
+
+### Mods the in-process engine cannot install
+
+The installer resolves some mods through a platform API rather than a direct URL. A mod whose
+metadata looks like this cannot be installed without a child process:
+
+```toml
+[download]
+hash-format = "sha1"
+hash = "f5978bb4..."
+mode = "metadata:curseforge"
+```
+
+PackUpdater logs which file it skipped and why, naming `packupdater.engine=fork` as the way to get
+it. If a pack depends on such a mod, restricted platforms will be missing it.
+
 ### Why `-g` alone is not enough
 
 When PackUpdater falls back to a silent install it does **not** simply add `-g`. The installer's CLI
