@@ -29,6 +29,7 @@ Resolution order, first hit wins:
 | `packupdater.url` | *(empty)* | URL of the `pack.toml` to sync against. **Required.** |
 | `packupdater.dev-url` | *(empty)* | Pack URL used while `dev` is true. Takes precedence over `url`. |
 | `packupdater.dev` | `false` | Sync `dev-url` instead of `url`. |
+| `packupdater.server-side` | `false` | Set on a dedicated server. Adds `-g -s server` so the installer installs server-side mods. |
 | `packupdater.skip` | `false` | Skip the updater entirely. |
 
 ### The URL must be raw
@@ -142,6 +143,15 @@ These only matter on platforms that cannot show a window or cannot start a secon
 | `packupdater.fallback` | `auto` | `auto`, `never`, `always` | When to use the silent filtered install. `always` forces it, which is how you exercise the path on a desktop. |
 | `packupdater.engine` | `auto` | `auto`, `fork`, `direct` | `auto` forks a separate JVM and installs in-process when it cannot. `fork` always forks, `direct` never does. |
 
+## Dedicated servers
+
+Set `packupdater.server-side=true`. It is the only difference: the installer is invoked with
+`-g -s server`, so it installs server-side mods and never tries to open a window. Nothing else about
+the update changes, and a client instance is unaffected.
+
+Without it the installer defaults to client-side, which silently skips anything marked
+`side = "server"`.
+
 ## All keys at a glance
 
 ```properties
@@ -149,6 +159,7 @@ These only matter on platforms that cannot show a window or cannot start a secon
 packupdater.url=
 packupdater.dev-url=
 packupdater.dev=false
+packupdater.server-side=false
 packupdater.skip=false
 
 # Installer
