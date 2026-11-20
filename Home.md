@@ -6,10 +6,13 @@ mod that updates a [PackWiz](https://packwiz.infra.link) modpack before Minecraf
 ## Pages
 
 - **[Configuration](Configuration)** — every configuration key, grouped by what you are trying to do
+- **[Optional-mod groups](Optional-mod-groups)** — config schema, bulk selection, and authoring examples
+- **[Installer and branding](Installer-and-branding)** — standard installer, pack names, artwork, and migration
 - **[Restricted platforms](Restricted-platforms)** — Android launchers, headless servers, and the
   install paths that exist for them
 - **[How it works](How-it-works)** — architecture, the three install engines, and design notes
 - **[Building](Building)** — development setup, project layout, and CI
+- **[Changelog](https://github.com/Jammersmurph/PackUpdater/blob/main/CHANGELOG.md)** — detailed release notes
 
 ## Quick start
 
@@ -25,12 +28,17 @@ config/packupdater.properties   <- from the release assets, set packupdater.url
 
 then `packwiz refresh`. No CI changes are required.
 
+PackUpdater includes the themed update window, pack branding, and grouped optional
+mods through its maintained companion installer. Authors can add
+`optional-groups.toml` beside the hosted `pack.toml`; the example is attached to
+releases alongside the required setup files. See [Optional-mod groups](Optional-mod-groups).
+
 > If your pack is hosted on GitHub, `packupdater.url` must use the `raw.githubusercontent.com` host
 > with the branch in the path — a `github.com` blob link returns HTML and the update fails with a
 > 404. See [Configuration](Configuration#hosting-the-pack-on-github).
 
 ## Credits
 
-PackUpdater is a fork of [BrassUpdater](https://github.com/Brassworks-smp/BrassUpdater) by
+PackUpdater is a heavily modified fork of [BrassUpdater](https://github.com/Brassworks-smp/BrassUpdater) by
 [swzo](https://github.com/salem-5). See the
 [README credits section](https://github.com/Jammersmurph/PackUpdater#credits).

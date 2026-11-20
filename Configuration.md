@@ -102,14 +102,25 @@ With `dev=false` you get `main`. Flip to `true` and you get `dev`, with no other
 
 | Key | Default | Purpose |
 | --- | --- | --- |
-| `packupdater.installer-url` | upstream PackWiz | GitHub "latest release" API URL for the PackWiz installer. Blank disables the self-update. |
+| `packupdater.installer-url` | PackUpdater's maintained installer | GitHub stable-release API URL. Missing or blank values use the default; they do not disable self-updates. |
 | `packupdater.installer-asset` | `packwiz-installer.jar` | Release asset to download. |
 | `packupdater.installer-token` | *(empty)* | GitHub token; only needed for private repositories. |
 
-Out of the box PackUpdater bootstraps
-[packwiz/packwiz-installer](https://github.com/packwiz/packwiz-installer), so no configuration is
-needed. You only need to change `installer-url` if you maintain your own build of the installer, and
-it must point at a release whose assets include a file named `installer-asset`.
+Out of the box PackUpdater uses its
+[maintained companion installer](https://github.com/Jammersmurph/packwiz-installer):
+
+```properties
+packupdater.installer-url=https://api.github.com/repos/Jammersmurph/packwiz-installer/releases/latest
+```
+
+This provides the standard themed UI, pack branding, and optional-mod groups.
+Replacing the installer is an advanced option: the URL must point at a release
+whose assets include a file named `installer-asset`, and alternate installers
+may not support these features.
+
+Existing explicit installer URLs are not rewritten automatically. Pack authors
+migrating from the original installer should update the setting in their pack
+repository. See [Installer and branding](Installer-and-branding).
 
 `installer-token` is passed to the child process on the command line, so it is visible to anything
 that can read the process list. Treat it as a low-privilege token.
@@ -120,13 +131,19 @@ that can read the process list. Treat it as a low-privilege token.
 | --- | --- | --- |
 | `packupdater.gui` | `true` | Show the installer's window, which is where optional mods are chosen. |
 
-Optional mods come from the `[optional-mods]` section of your pack's `index.toml`. When present, the
-PackWiz installer offers an **"Optional mods..."** button and remembers the selection between runs.
+Optional mods are declared using an `[option]` block with `optional = true` in
+their `.pw.toml` metadata. PackUpdater offers an **Optional mods** selector and
+remembers saved choices between runs.
+
+Place `optional-groups.toml` beside the hosted `pack.toml` to organize those mods
+into expandable groups. This requires no new property or Packwiz tool changes.
+See [Optional-mod groups](Optional-mod-groups) for the schema and examples.
 
 Two consequences worth knowing:
 
 - **Startup blocks.** Minecraft waits for the installer until the window closes, with the loading
-  screen sitting behind it.
+  screen sitting behind it. Successful completion closes the main updater
+  automatically; optional-mod reminders and confirmation dialogs may pause it.
 - **Two progress indicators.** The installer's own window, plus the loading screen PackUpdater
   drives from the installer's output.
 
@@ -163,7 +180,7 @@ packupdater.server-side=false
 packupdater.skip=false
 
 # Installer
-packupdater.installer-url=https://api.github.com/repos/packwiz/packwiz-installer/releases/latest
+packupdater.installer-url=https://api.github.com/repos/Jammersmurph/packwiz-installer/releases/latest
 packupdater.installer-asset=packwiz-installer.jar
 packupdater.installer-token=
 
