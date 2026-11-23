@@ -14,7 +14,7 @@ PackUpdater ships one jar containing two loader integrations:
 Both call the same startup entrypoint, with a shared guard against duplicate updates.
 Ordinary mods downloaded during the update can therefore load in the same launch.
 There is no Java agent, extra JVM argument, or version-specific jar to configure.
-See [Compatibility](Compatibility) for the builds actually verified.
+See [Compatibility](Compatibility) for the supported version range and regression checks.
 
 On launch:
 

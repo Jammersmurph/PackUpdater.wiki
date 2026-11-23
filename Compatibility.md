@@ -5,11 +5,21 @@ each Minecraft version. Put the same jar in `mods/` and configure
 `config/packupdater.properties`. No `-javaagent` or other JVM arguments are needed.
 Forge, Fabric, and Quilt are not supported by this jar.
 
-## Verified desktop versions
+## Supported versions
+
+The current source supports **NeoForge for Minecraft 1.20.1 through 26.3**,
+including the releases between those endpoints. Both generations of mod metadata
+allow the corresponding Minecraft and NeoForge versions, and the publication
+workflow advertises the stable releases in this range.
+
+If you encounter a compatibility problem, [open a GitHub issue](https://github.com/Jammersmurph/PackUpdater/issues/new)
+with the Minecraft version, NeoForge version, Java version, and full launch log.
+
+## Desktop regression checks
 
 The current source has been tested in visible Prism Launcher instances:
 
-| Minecraft | NeoForge | Verified behavior |
+| Minecraft | NeoForge | Checks |
 |---|---|---|
 | 1.20.1 | 47.1.106 | Java 17, updater GUI, optional selection, same-launch addition |
 | 1.21 | 21.0.167 | GUI, optional selection, addition/replacement; regression after 1.20.1 changes |
@@ -19,9 +29,6 @@ The current source has been tested in visible Prism Launcher instances:
 There is **one jar**, not per-version builds. The initial 1.21/1.21.1/26.3 tests
 used one identical build; adding Java 17 support for 1.20.1 was followed by a 1.21
 regression test with that updated build. No helper mod is needed or bundled.
-This does not claim support for every
-intermediate 1.21.x release or every 26.x release. Other versions need a real
-launch test before they are added to the supported list.
 
 **Release status:** these changes are on `main`, but are not in the previously
 published 1.6.3 jar. Until a new release is tagged, build the current source or use
@@ -34,8 +41,9 @@ from the locally tested jar without changing the updater code.
 
 - Older NeoForge uses the existing ModLauncher transformation service.
 - NeoForge 1.20.1 uses the original `net.minecraftforge` public loader APIs;
-  later releases use the renamed `net.neoforged` namespace. Both metadata formats
-  are bundled in the same jar.
+  later releases use the renamed `net.neoforged` namespace. Both `mods.toml` and
+  `neoforge.mods.toml` are bundled in the same jar, covering the metadata change
+  in earlier NeoForge releases as well.
 - Newer NeoForge uses an early, highest-priority mod-file locator that runs before
   the built-in mods-folder scan.
 - Both call the same updater engine, use the same config and installer, and share

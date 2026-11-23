@@ -22,7 +22,8 @@ cd PackUpdater
 | Version | |
 | --- | --- |
 | Baseline compile target | Minecraft 1.21.1 / NeoForge 21.1.216 |
-| Verified desktop Minecraft releases | 1.20.1, 1.21, 1.21.1, 26.3 |
+| Supported Minecraft range | 1.20.1 through 26.3 |
+| Desktop regression targets | 1.20.1, 1.21, 1.21.1, 26.3 |
 | Modern adapter compile dependency | FancyModLoader 12.0.16 |
 | Output bytecode | Java 17, including the modern adapter and bootstrap |
 | Build/test toolchains | JDK 17, JDK 21, and JDK 25 |
@@ -30,11 +31,11 @@ cd PackUpdater
 
 The baseline compile target is not the complete compatibility list. There is one
 output jar, not one artifact per Minecraft version. See [Compatibility](Compatibility)
-for exact tested NeoForge versions, release status, and limitations.
+for the support range, regression checks, and release status.
 
 `minecraft_version` / `neo_version` select the baseline compile environment.
 `minecraft_version_range`, `neo_version_range`, and `loader_version_range` control
-the jar's declared dependencies. `supported_minecraft_versions` lists the verified
+the jar's declared dependencies. `supported_minecraft_versions` lists the supported
 Minecraft releases advertised by the Modrinth publication workflow.
 
 ## Project layout

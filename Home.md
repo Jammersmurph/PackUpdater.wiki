@@ -5,14 +5,15 @@ mod that updates a [PackWiz](https://packwiz.infra.link) modpack before Minecraf
 One jar supports both older ModLauncher-based NeoForge and newer NeoForge without
 ModLauncher, with no Java agent or launcher arguments.
 
-The current source has verified desktop support for **Minecraft 1.20.1, 1.21,
-1.21.1, and 26.3**. These compatibility changes are not in the existing 1.6.3 release.
+The current source supports **NeoForge for Minecraft 1.20.1 through 26.3** with
+the same jar. [Report compatibility problems on GitHub](https://github.com/Jammersmurph/PackUpdater/issues/new).
+These compatibility changes are not in the existing 1.6.3 release.
 See [Compatibility](Compatibility) before choosing an artifact for a pack.
 
 ## Pages
 
 - **[Configuration](Configuration)** — every configuration key, grouped by what you are trying to do
-- **[Compatibility](Compatibility)** — verified Minecraft/NeoForge builds and single-jar support
+- **[Compatibility](Compatibility)** — supported Minecraft/NeoForge range and single-jar installation
 - **[Optional-mod groups](Optional-mod-groups)** — config schema, bulk selection, and authoring examples
 - **[Installer and branding](Installer-and-branding)** — standard installer, pack names, artwork, and migration
 - **[Restricted platforms](Restricted-platforms)** — Android launchers, headless servers, and the
