@@ -2,7 +2,10 @@
 
 ## Requirements
 
-- JDK 21. The build sets a Java 21 toolchain, and the mod will not load on anything older.
+- JDK 17, JDK 21, and JDK 25. The shared core and embedded bootstrap target
+  Java 17. The newer-loader adapter is compiled with JDK 25 against current
+  loader APIs, also using `--release 17`. Loader-library tests run on Java 17,
+  21, or 25 as appropriate.
   Note that Gradle itself refuses to run on a very new JDK, so if your default `java` is newer than
   21, point `JAVA_HOME` at a 21 install.
 - Network access on the first build. Gradle and the NeoForm tooling download Minecraft artifacts.
@@ -14,14 +17,25 @@ cd PackUpdater
 ./gradlew build
 ```
 
-## Targets
+## Targets and compatibility
 
 | Version | |
 | --- | --- |
-| Minecraft | 1.21.1 |
-| NeoForge | 21.1.216 (range `[21,)`) |
-| Java | 21 |
+| Baseline compile target | Minecraft 1.21.1 / NeoForge 21.1.216 |
+| Verified desktop Minecraft releases | 1.20.1, 1.21, 1.21.1, 26.3 |
+| Modern adapter compile dependency | FancyModLoader 12.0.16 |
+| Output bytecode | Java 17, including the modern adapter and bootstrap |
+| Build/test toolchains | JDK 17, JDK 21, and JDK 25 |
 | Tests | JUnit 5 (Jupiter 5.10.2) |
+
+The baseline compile target is not the complete compatibility list. There is one
+output jar, not one artifact per Minecraft version. See [Compatibility](Compatibility)
+for exact tested NeoForge versions, release status, and limitations.
+
+`minecraft_version` / `neo_version` select the baseline compile environment.
+`minecraft_version_range`, `neo_version_range`, and `loader_version_range` control
+the jar's declared dependencies. `supported_minecraft_versions` lists the verified
+Minecraft releases advertised by the Modrinth publication workflow.
 
 ## Project layout
 
@@ -30,7 +44,10 @@ bootstrap/                     the bootstrap's source, decompiled from the origi
   build.sh                     builds the jar embedded in src/main/resources/updater/
 src/main/java/dev/packupdater/
   PackUpdater.java             the @Mod entry point, holds MODID and the logger
-  UpdatePlugin.java            ITransformationService; reads config and delegates
+  UpdatePlugin.java            legacy ITransformationService entrypoint
+  UpdaterStartup.java          shared updater entrypoint and duplicate-run guard
+  LoadingProgress.java         updater-owned progress bar, using public APIs
+  LoaderAccess.java            public APIs in the original and renamed loader namespaces
   UpdaterBootstrap.java        starts the updater, picks an engine, drives progress
   UpdaterConfig.java           key resolution and the three config enums
   GuiCapability.java           probes whether a forked JVM can open a window
@@ -38,6 +55,8 @@ src/main/java/dev/packupdater/
   OptionalModFilter.java       rebuilds an index without disabled optional mods
   InProcessInstaller.java      installs a pack without forking
 src/main/templates/            neoforge.mods.toml, expanded at build time
+src/modern/                    modern NeoForge locator and its service registration
+scripts/compat-*.py            local Packwiz fixture and sequential visible Prism tests
 src/main/resources/
   updater/packupdater-bootstrap.jar   the built bootstrap
   default-packupdater.properties      canonical first-run and release config
@@ -48,10 +67,18 @@ examples/optional-groups.toml         release-attached authoring template
 
 ```
 ./gradlew test
+./gradlew check
 ```
 
 Tests cover the window probe, optional-mod decisions, config/template consistency,
-and the hash and path-safety rules the in-process installer relies on.
+the in-process installer's hash/path-safety rules, progress-bar ownership, loader
+API contracts, and discovery of the modern service on older loaders.
+
+`test` uses FML 4. `check`/`build` also run the same suite against original-namespace
+FML 47 and renamed-namespace FML 3, 9, 10, and 12 in separate JVMs. These library
+checks do not establish full game support.
+For visible same-launch installation tests, see the
+[compatibility test guide](https://github.com/Jammersmurph/PackUpdater/blob/main/docs/Compatibility.md).
 
 Two things to know if you touch them:
 
@@ -71,18 +98,19 @@ single runnable jar.
 ./bootstrap/build.sh
 ```
 
-It is pinned for two reasons described in [How it works](How-it-works): `--release 21` so the jar
+It is pinned for two reasons described in [How it works](How-it-works): `--release 17` so the jar
 loads on Minecraft's Java, and `--date` so builds are reproducible. If you change the bootstrap and
 forget to commit the rebuilt jar, CI will not catch the mismatch — it only asserts the class file
 version — so check `git status` after building.
 
 ## CI
 
-`.github/workflows/build.yml` runs on every push and pull request:
+`.github/workflows/build.yml` runs on pushes to `main`/`dev`, pull requests to
+`main`, version tags, and manual dispatch:
 
 1. rebuilds the bootstrap
-2. builds the mod
-3. asserts the bootstrap's class file version is loadable by Java 21
+2. builds the single mod jar and runs all loader-library test suites
+3. asserts the mod and embedded bootstrap target Java 17 and only one mod jar is built
 4. uploads the jar as an artifact
 
 Pushing a `v*` tag additionally runs a release job that publishes `packupdater.jar`,
@@ -98,6 +126,10 @@ is checked against `mod_version` in `gradle.properties` before anything is publi
 3. CI publishes all four assets.
 
 The tag must match `mod_version` or the release job fails on purpose.
+
+The latest stable release on `main` is also mirrored to Modrinth. Its
+`game_versions` come from `supported_minecraft_versions`, not the baseline
+`minecraft_version`. Pushing to `main` alone does not publish a release.
 
 ## Modpacks that already ship this
 

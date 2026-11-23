@@ -1,6 +1,7 @@
 **[PackUpdater wiki](Home)**
 
 - [Configuration](Configuration)
+- [Compatibility](Compatibility)
 - [Optional-mod groups](Optional-mod-groups)
 - [Installer and branding](Installer-and-branding)
 - [Restricted platforms](Restricted-platforms)

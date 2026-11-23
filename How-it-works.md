@@ -2,10 +2,19 @@
 
 ## The chain
 
-PackUpdater registers as a ModLauncher `ITransformationService`. That is deliberate: the
-transformation-service phase runs before any mod is constructed and before the game window exists,
-which is early enough to hand off to the PackWiz installer and — when there is a display — early
-enough that the NeoForge loading screen is still up to display progress.
+PackUpdater ships one jar containing two loader integrations:
+
+- On ModLauncher-based NeoForge, an `ITransformationService` runs before mod discovery.
+  A small public-API bridge handles both the original `net.minecraftforge`
+  namespace used by NeoForge 1.20.1 and the later `net.neoforged` namespace.
+- On newer NeoForge without ModLauncher, a highest-priority `IModFileCandidateLocator`
+  runs before the built-in mods-folder locator takes its directory snapshot. This also
+  runs on dedicated servers; it is not a graphics-only hook.
+
+Both call the same startup entrypoint, with a shared guard against duplicate updates.
+Ordinary mods downloaded during the update can therefore load in the same launch.
+There is no Java agent, extra JVM argument, or version-specific jar to configure.
+See [Compatibility](Compatibility) for the builds actually verified.
 
 On launch:
 
@@ -23,8 +32,12 @@ memory and restores it if a download fails.
 
 | File | Role |
 | --- | --- |
-| `UpdatePlugin` | The `ITransformationService`. Reads config, decides whether to run, delegates. |
+| `UpdatePlugin` | Existing ModLauncher transformation-service entrypoint. |
+| `modern/ModernUpdateLocator` | Newer NeoForge's early mod-file locator. |
+| `UpdaterStartup` | Shared config/update entrypoint and duplicate-run guard. |
 | `UpdaterBootstrap` | Starts the updater, chooses an engine, drives the loading screen. |
+| `LoadingProgress` | Owns an updater progress bar; cosmetic failures do not interrupt updating. |
+| `LoaderAccess` | Public loader APIs across the original and renamed package namespaces. |
 | `UpdaterConfig` | Key resolution: JVM argument, then config file, then default. |
 | `GuiCapability` | Asks a short-lived child JVM whether it can open a window. |
 | `GuiProbe` | Builds a real off-screen window and reports the result. |
@@ -42,10 +55,11 @@ This is matched by pattern, which has a real consequence: **wording changes upst
 degrade the display** without affecting the update itself. If the loading screen stops updating but
 the update still works, that is the likely cause.
 
-To make the meter determinate, PackUpdater reflects on `ProgressMeter.steps`, a private field whose
-name is not part of any API. If a NeoForge update renames it, the reflection is caught and logged at
-debug level and progress reporting silently degrades to the loading screen's own messages. Nothing
-breaks.
+PackUpdater creates its own progress bar using public loader methods, replacing it
+when the number of steps changes and removing it when updating finishes. It no
+longer reflects into the private `ProgressMeter.steps` field or modifies the
+loader's own bar. Missing progress/window APIs are caught and logged without
+interrupting the installer.
 
 ## Why the bootstrap is source in this repository
 
@@ -66,7 +80,7 @@ idiomatic. Two things in it were changed for this project, both to do with argum
 
 `bootstrap/build.sh` pins two things that are easy to get wrong:
 
-- `--release 21`. Minecraft 1.21.1 runs on Java 21, which loads class files up to version 65. A jar
+- `--release 17`. The oldest supported game uses Java 17, which loads class files up to version 61. A jar
   built on a newer local JDK carries a higher version and every forked install dies with
   `UnsupportedClassVersionError`. CI asserts the version on every build.
 - `--date`. Without fixed entry timestamps, two builds of identical sources produce different
