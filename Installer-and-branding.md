@@ -7,6 +7,11 @@ names, custom artwork, and [optional-mod groups](Optional-mod-groups).
 The companion installer is part of the supported PackUpdater experience, not an
 extra modpack authors need to find or configure separately.
 
+If a download fails, the desktop installer explains what happened and what to
+do next. **Show details** reveals the technical report. **Try again** rechecks
+the pack. See [Troubleshooting and recovery](Troubleshooting-and-recovery)
+for repairs, edited files, and what to share with support.
+
 Its standard source is
 [Jammersmurph/packwiz-installer](https://github.com/Jammersmurph/packwiz-installer):
 

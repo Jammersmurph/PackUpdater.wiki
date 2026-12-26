@@ -1,5 +1,10 @@
 # Restricted platforms
 
+The 1.8.0 direct engine and updated companion support the same file-based
+[verification and repair requests](Troubleshooting-and-recovery). No window
+is required. The direct engine needs direct download URLs and cannot resolve
+mods that require platform APIs. It retains known copies of those files.
+
 PackUpdater has three ways to install a pack, because some environments cannot support the normal
 one. It picks the best available at runtime and never asks.
 

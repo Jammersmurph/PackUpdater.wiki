@@ -30,6 +30,13 @@ memory and restores it if a download fails.
 
 ## Components
 
+Both 1.8.0 engines use `InstallTransaction` and the same `.packupdater/lock`.
+Downloads are staged before managed files change. The updater keeps old copies
+and writes a recovery journal before replacing or deleting files. The manifest
+is written last. A pending journal triggers rollback on the next participating
+launch. Approved MultiMC edits are a separate write after pack installation.
+See [Troubleshooting and recovery](Troubleshooting-and-recovery).
+
 | File | Role |
 | --- | --- |
 | `UpdatePlugin` | Existing ModLauncher transformation-service entrypoint. |

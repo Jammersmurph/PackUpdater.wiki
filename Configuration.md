@@ -1,5 +1,9 @@
 # Configuration
 
+For a one-time [verification or repair](Troubleshooting-and-recovery), use
+`.packupdater/request` in the instance. This is not a `packupdater.properties`
+setting and should not be distributed as part of a pack.
+
 Settings are read from `<gameDir>/config/packupdater.properties`, which PackUpdater creates with
 documented defaults on the first launch. The same file is attached to every
 [release](https://github.com/Jammersmurph/PackUpdater/releases) as `packupdater.properties`, so a

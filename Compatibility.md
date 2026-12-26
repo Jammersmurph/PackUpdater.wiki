@@ -30,10 +30,10 @@ There is **one jar**, not per-version builds. The initial 1.21/1.21.1/26.3 tests
 used one identical build; adding Java 17 support for 1.20.1 was followed by a 1.21
 regression test with that updated build. No helper mod is needed or bundled.
 
-**Release status:** these changes are on `main`, but are not in the previously
-published 1.6.3 jar. Until a new release is tagged, build the current source or use
-the `packupdater` artifact from a successful
-[main build](https://github.com/Jammersmurph/PackUpdater/actions/workflows/build.yml?query=branch%3Amain).
+**Release status:** expanded loader support starts in [1.7.0](https://github.com/Jammersmurph/PackUpdater/releases/tag/v1.7.0).
+The 1.8.0 [reliability features](Troubleshooting-and-recovery) use the same
+loader integrations. The desktop checks above are historical, not a fresh
+launch of every version with 1.8.0.
 CI rebuilds the embedded bootstrap from source, so its archive checksum may differ
 from the locally tested jar without changing the updater code.
 

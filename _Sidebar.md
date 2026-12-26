@@ -1,6 +1,7 @@
 **[PackUpdater wiki](Home)**
 
 - [Configuration](Configuration)
+- [Troubleshooting and recovery](Troubleshooting-and-recovery)
 - [Compatibility](Compatibility)
 - [Optional-mod groups](Optional-mod-groups)
 - [Installer and branding](Installer-and-branding)

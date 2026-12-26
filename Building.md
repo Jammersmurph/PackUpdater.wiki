@@ -114,7 +114,7 @@ version — so check `git status` after building.
 3. asserts the mod and embedded bootstrap target Java 17 and only one mod jar is built
 4. uploads the jar as an artifact
 
-Pushing a `v*` tag additionally runs a release job that publishes `packupdater.jar`,
+Pushes to `main` and matching `v*` tags run a release job that publishes `packupdater.jar`,
 `packupdater.pw.toml`, `packupdater.properties`, and `optional-groups.toml` to the
 [releases page](https://github.com/Jammersmurph/PackUpdater/releases).
 The override is generated from the jar actually published, so its hash can never drift, and the tag
@@ -122,15 +122,15 @@ is checked against `mod_version` in `gradle.properties` before anything is publi
 
 ## Releasing
 
-1. Set `mod_version` in `gradle.properties`.
-2. Tag and push: `git tag -a v1.2.0 -m "v1.2.0" && git push origin v1.2.0`.
-3. CI publishes all four assets.
+1. For changes across both repositories, publish the [companion installer](https://github.com/Jammersmurph/packwiz-installer) first. Keep the two `InstallTransaction.java` sources in sync.
+2. Set `mod_version` in `gradle.properties` and add a matching `## <version> — <title>` section to `CHANGELOG.md`.
+3. Push to `main`. After the build passes, CI creates the tag and publishes all four assets with the changelog notes. Existing releases are skipped.
 
 The tag must match `mod_version` or the release job fails on purpose.
 
 The latest stable release on `main` is also mirrored to Modrinth. Its
 `game_versions` come from `supported_minecraft_versions`, not the baseline
-`minecraft_version`. Pushing to `main` alone does not publish a release.
+`minecraft_version`. Modrinth upload failures do not fail the workflow; check the upload step separately.
 
 ## Modpacks that already ship this
 

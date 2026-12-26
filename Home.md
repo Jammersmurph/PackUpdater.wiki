@@ -7,10 +7,12 @@ ModLauncher, with no Java agent or launcher arguments.
 
 The current source supports **NeoForge for Minecraft 1.20.1 through 26.3** with
 the same jar. [Report compatibility problems on GitHub](https://github.com/Jammersmurph/PackUpdater/issues/new).
-These compatibility changes are not in the existing 1.6.3 release.
+Expanded compatibility starts with 1.7.0.
 See [Compatibility](Compatibility) before choosing an artifact for a pack.
 
 ## Pages
+
+- **[Troubleshooting and recovery](Troubleshooting-and-recovery)** — retry a download, verify or repair files, and recover local edits in 1.8.0
 
 - **[Configuration](Configuration)** — every configuration key, grouped by what you are trying to do
 - **[Compatibility](Compatibility)** — supported Minecraft/NeoForge range and single-jar installation
